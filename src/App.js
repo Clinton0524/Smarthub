@@ -1,24 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState,useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import Header from "./Components/Header";
+import Hero from "./Components/Hero";
+import ProductList from "./Components/ProductList";
+import ContactForm from "./Components/ContactForm";
+import Footer from "./Components/Footer";
+import "./App.css";
 
 function App() {
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("darkMode") === "true";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("darkMode", darkMode);
+  }, [darkMode]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className={darkMode ? "app dark" : "app"}>
+        <Header toggleTheme={() => setDarkMode(!darkMode)} />
+
+        {/* ✅ Main wrapper */}
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Hero />} />
+            <Route path="/products" element={<ProductList />} />
+            <Route path="/contact" element={<ContactForm />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
